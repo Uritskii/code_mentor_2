@@ -1,0 +1,9 @@
+openai>=1.50
+pydantic>=2.5
+gigachat>=0.1.35
+fastapi>=0.115
+uvicorn>=0.30
+# нужен для run_scenarios.py (чтение scenarios.yaml):
+pyyaml>=6.0
+# нужен только для build_tasks.py (загрузка задач из датасета):
+# huggingface_hub>=0.24

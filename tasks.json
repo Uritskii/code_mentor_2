@@ -1,0 +1,392 @@
+[
+  {
+    "id": "sum_two",
+    "title": "Сумма двух чисел",
+    "difficulty": "лёгкая",
+    "source": "Курс",
+    "statement": "Даны два целых числа в одной строке через пробел. Выведите их сумму.",
+    "tests": [
+      {
+        "input": "2 3",
+        "expected": "5"
+      },
+      {
+        "input": "-1 1",
+        "expected": "0"
+      },
+      {
+        "input": "100 250",
+        "expected": "350"
+      },
+      {
+        "input": "-7 -8",
+        "expected": "-15"
+      }
+    ]
+  },
+  {
+    "id": "count_even",
+    "title": "Количество чётных",
+    "difficulty": "лёгкая",
+    "source": "Курс",
+    "statement": "В первой строке дано число N, во второй — N целых чисел через пробел. Выведите, сколько из них чётных.",
+    "tests": [
+      {
+        "input": "5\n1 2 3 4 5",
+        "expected": "2"
+      },
+      {
+        "input": "3\n2 4 6",
+        "expected": "3"
+      },
+      {
+        "input": "4\n1 3 5 7",
+        "expected": "0"
+      },
+      {
+        "input": "1\n0",
+        "expected": "1"
+      }
+    ]
+  },
+  {
+    "id": "max_of_three",
+    "title": "Максимум из трёх",
+    "difficulty": "лёгкая",
+    "source": "Курс",
+    "statement": "Даны три целых числа в одной строке через пробел. Выведите наибольшее из них.",
+    "tests": [
+      {
+        "input": "1 2 3",
+        "expected": "3"
+      },
+      {
+        "input": "5 5 2",
+        "expected": "5"
+      },
+      {
+        "input": "-3 -1 -2",
+        "expected": "-1"
+      },
+      {
+        "input": "0 0 0",
+        "expected": "0"
+      }
+    ]
+  },
+  {
+    "id": "reverse_string",
+    "title": "Строка наоборот",
+    "difficulty": "лёгкая",
+    "source": "Курс",
+    "statement": "Дана одна строка без пробелов. Выведите её в обратном порядке.",
+    "tests": [
+      {
+        "input": "hello",
+        "expected": "olleh"
+      },
+      {
+        "input": "abc",
+        "expected": "cba"
+      },
+      {
+        "input": "a",
+        "expected": "a"
+      },
+      {
+        "input": "12345",
+        "expected": "54321"
+      }
+    ]
+  },
+  {
+    "id": "fizzbuzz",
+    "title": "FizzBuzz для одного числа",
+    "difficulty": "лёгкая",
+    "source": "Курс",
+    "statement": "Дано одно целое положительное число N. Если N делится на 15, выведите FizzBuzz; иначе если делится на 3 — Fizz; иначе если делится на 5 — Buzz; иначе выведите само число.",
+    "tests": [
+      {
+        "input": "9",
+        "expected": "Fizz"
+      },
+      {
+        "input": "10",
+        "expected": "Buzz"
+      },
+      {
+        "input": "15",
+        "expected": "FizzBuzz"
+      },
+      {
+        "input": "7",
+        "expected": "7"
+      }
+    ]
+  },
+  {
+    "id": "vowels_count",
+    "title": "Сколько гласных",
+    "difficulty": "лёгкая",
+    "source": "Курс",
+    "statement": "Дана строка из латинских букв (возможны оба регистра). Выведите количество гласных букв (a, e, i, o, u в любом регистре).",
+    "tests": [
+      {
+        "input": "hello",
+        "expected": "2"
+      },
+      {
+        "input": "xyz",
+        "expected": "0"
+      },
+      {
+        "input": "AEIOU",
+        "expected": "5"
+      },
+      {
+        "input": "bcdfg",
+        "expected": "0"
+      }
+    ]
+  },
+  {
+    "id": "sum_digits",
+    "title": "Сумма цифр числа",
+    "difficulty": "лёгкая",
+    "source": "Курс",
+    "statement": "Дано одно целое неотрицательное число. Выведите сумму его цифр.",
+    "tests": [
+      {
+        "input": "123",
+        "expected": "6"
+      },
+      {
+        "input": "0",
+        "expected": "0"
+      },
+      {
+        "input": "999",
+        "expected": "27"
+      },
+      {
+        "input": "1000000",
+        "expected": "1"
+      }
+    ]
+  },
+  {
+    "id": "second_largest",
+    "title": "Второй максимум",
+    "difficulty": "средняя",
+    "source": "Курс",
+    "statement": "В первой строке дано число N (N >= 2), во второй — N различных целых чисел через пробел. Выведите второе по величине число (то, которое станет максимумом, если убрать максимум).",
+    "tests": [
+      {
+        "input": "5\n1 2 3 4 5",
+        "expected": "4"
+      },
+      {
+        "input": "4\n10 40 30 20",
+        "expected": "30"
+      },
+      {
+        "input": "3\n-5 -1 -3",
+        "expected": "-3"
+      },
+      {
+        "input": "2\n0 100",
+        "expected": "0"
+      }
+    ]
+  },
+  {
+    "id": "palindrome_number",
+    "title": "Число-палиндром",
+    "difficulty": "средняя",
+    "source": "Курс",
+    "statement": "Дано одно целое неотрицательное число. Выведите YES, если оно читается одинаково слева направо и справа налево, иначе выведите NO.",
+    "tests": [
+      {
+        "input": "121",
+        "expected": "YES"
+      },
+      {
+        "input": "10",
+        "expected": "NO"
+      },
+      {
+        "input": "7",
+        "expected": "YES"
+      },
+      {
+        "input": "1221",
+        "expected": "YES"
+      }
+    ]
+  },
+  {
+    "id": "count_words",
+    "title": "Сколько слов",
+    "difficulty": "лёгкая",
+    "source": "Курс",
+    "statement": "Дана одна строка — слова, разделённые пробелами (лишних пробелов по краям нет). Выведите количество слов.",
+    "tests": [
+      {
+        "input": "hello world",
+        "expected": "2"
+      },
+      {
+        "input": "one",
+        "expected": "1"
+      },
+      {
+        "input": "a b c d",
+        "expected": "4"
+      },
+      {
+        "input": "python is great",
+        "expected": "3"
+      }
+    ]
+  },
+  {
+    "id": "cn_p02586",
+    "title": "Задача из CodeNet (p02586)",
+    "difficulty": "средняя",
+    "source": "CodeNet",
+    "statement": "There are K items placed on a grid of squares with R rows and C columns. Let (i, j) denote the square at the i-th row (1 ≤ i ≤ R) and the j-th column (1 ≤ j ≤ C). The i-th item is at (r_i, c_i) and has the value v_i.\n\nTakahashi will begin at (1, 1), the start, and get to (R, C), the goal. When he is at (i, j), he can move to (i + 1, j) or (i, j + 1) (but cannot move to a non-existent square).\n\nHe can pick up items on the squares he visits, including the start and the goal, but at most three for each row. It is allowed to ignore the item on a square he visits.\n\nFind the maximum possible sum of the values of items he picks up.\n\nConstraints\n\n1 ≤ R, C ≤ 3000\n\n1 ≤ K ≤ \\min(2 × 10^5, R × C)\n\n1 ≤ r_i ≤ R\n\n1 ≤ c_i ≤ C\n\n(r_i, c_i) ≠ (r_j, c_j) (i ≠ j)\n\n1 ≤ v_i ≤ 10^9\n\nAll values in input are integers.\n\nInput\nInput is given from Standard Input in the following format:\n\nR C K\nr_1 c_1 v_1\nr_2 c_2 v_2\n:\nr_K c_K v_K\n\nOutput\nPrint the maximum possible sum of the values of items Takahashi picks up.\n\nSample Input 1\n2 2 3\n1 1 3\n2 1 4\n1 2 5\n\nSample Output 1\n8\n\nHe has two ways to get to the goal:\n\nVisit (1, 1), (1, 2), and (2, 2), in this order. In this case, the total value of the items he can pick up is 3 + 5 = 8.\n\nVisit (1, 1), (2, 1), and (2, 2), in this order. In this case, the total value of the items he can pick up is 3 + 4 = 7.\n\nThus, the maximum possible sum of the values of items he picks up is 8.\n\nSample Input 2\n2 5 5\n1 1 3\n2 4 20\n1 2 1\n1 3 4\n1 4 2\n\nSample Output 2\n29\n\nWe have four items in the 1-st row. The optimal choices are as follows:\n\nVisit (1, 1) (1, 2), (1, 3), (1, 4), (2, 4), and (2, 5), in this order, and pick up all items except the one on (1, 2). Then, the total value of the items he picks up will be 3 + 4 + 2 + 20 = 29.\n\nSample Input 3\n4 5 10\n2 5 12\n1 5 12\n2 3 15\n1 2 20\n1 1 28\n2 4 26\n3 2 27\n4 5 21\n3 5 10\n1 3 10\n\nSample Output 3\n142",
+    "tests": [
+      {
+        "input": "2 2 3\n1 1 3\n2 1 4\n1 2 5\n",
+        "expected": "8\n"
+      }
+    ],
+    "buggy_example": "import os\nimport sys\n\nimport numpy as np\n\n\ndef solve(inp):\n    r, c, k = inp[:3]\n    items = np.zeros((r + 1, c + 1), dtype=np.int64)\n    rrr = inp[3::3]\n    ccc = inp[4::3]\n    vvv = inp[5::3]\n    for r_, c_, v in zip(rrr, ccc, vvv):\n        items[r_][c_] = v\n\n    dp = np.zeros((r + 1, c + 1, 4), dtype=np.int64)\n\n    for i in range(1, r + 1):\n        for j in range(1, c + 1):\n            up = dp[i - 1][j][3]\n            for w in range(4):\n                dp[i][j][w] = max(dp[i][j - 1][w], up)\n            v = items[i][j]\n            if v == 0:\n                continue\n            for w in range(2, -1, -1):\n                dp[i][j][w + 1] = max(dp[i][j][w + 1], dp[i][j][w] + v)\n\n    return dp[-1][-1][3]\n\n\nif sys.argv[-1] == \"ONLINE_JUDGE\":\n    from numba.pycc import CC\n\n    cc = CC(\"my_module\")\n    cc.export(\"solve\", \"(i8[:],)\")(solve)\n    cc.compile()\n    exit()\n\nif os.name == \"posix\":\n    # noinspection PyUnresolvedReferences\n    from my_module import solve\nelse:\n    from numba import njit\n\n    solve = njit(\"(i8[:],)\", cache=True)(solve)\n    print(\"compiled\", file=sys.stderr)\n\ninp = np.fromstring(sys.stdin.read(), dtype=np.int64, sep=\" \")\nans = solve(inp)\nprint(ans)\n"
+  },
+  {
+    "id": "cn_p02588",
+    "title": "Задача из CodeNet (p02588)",
+    "difficulty": "средняя",
+    "source": "CodeNet",
+    "statement": "You are given N real values A_1, A_2, …, A_N.\nCompute the number of pairs of indices (i, j)\n    such that i < j and the product A_i · A_j is integer.\n\nConstraints\n\n2 ≤ N ≤ 200\\,000\n\n0 < A_i < 10^4\n\nA_i is given with at most 9 digits after the decimal.\n\nInput\nInput is given from Standard Input in the following format.\n\nN\nA_1\nA_2\n\\vdots\nA_N\n\nOutput\nPrint the number of pairs with integer product A_i · A_j (and i < j).\n\nSample Input 1\n5\n7.5\n2.4\n17.000000001\n17\n16.000000000\n\nSample Output 1\n3\n\nThere are 3 pairs with integer product:\n\n7.5 · 2.4 = 18\n\n7.5 · 16 = 120\n\n17 · 16 = 272\n\nSample Input 2\n11\n0.9\n1\n1\n1.25\n2.30000\n5\n70\n0.000000001\n9999.999999999\n0.999999999\n1.000000001\n\nSample Output 2\n8",
+    "tests": [
+      {
+        "input": "5\n7.5\n2.4\n17.000000001\n17\n16.000000000\n",
+        "expected": "3\n"
+      }
+    ],
+    "buggy_example": "import sys\n\nimport numpy as np\nfrom numba import njit, i8\n\n\ndef input():\n    return sys.stdin.readline().strip()\n\n\ndef convert(S):\n    i, *d = S.split(\".\")\n    i = int(i) * 1_000_000_000\n    if d:\n        return i + int(d[0].ljust(9, \"0\"))\n    else:\n        return i\n\n\ndef div_cnt(n, d):\n    res = 0\n    while n % d == 0:\n        res += 1\n        n //= d\n    return res\n\n\n@njit(i8(i8[:, :]), cache=True)\ndef solve(table):\n    ans = 0\n    for i in range(19):\n        for j in range(19):\n            cur = table[i][j]\n            if cur == 0:\n                continue\n            for k in range(18 - i, 19):\n                for l in range(18 - j, 19):\n                    if k == i and j == l:\n                        ans += cur * (cur - 1)\n                    else:\n                        ans += cur * table[k][l]\n    return ans\n\n\nN = int(input())\nA = list(convert(input()) for _ in range(N))\ndivs = [(div_cnt(a, 2), div_cnt(a, 5)) for a in A]\n\ntable = np.zeros((19, 19), np.int64)\nfor t, f in divs:\n    table[min(t, 18)][min(f, 18)] += 1\nprint(solve(table) // 2)\n"
+  },
+  {
+    "id": "cn_p02621",
+    "title": "Задача из CodeNet (p02621)",
+    "difficulty": "средняя",
+    "source": "CodeNet",
+    "statement": "Given an integer a as input, print the value a + a^2 + a^3.\n\nConstraints\n\n1 ≤ a ≤ 10\n\na is an integer.\n\nInput\nInput is given from Standard Input in the following format:\n\na\n\nOutput\nPrint the value a + a^2 + a^3 as an integer.\n\nSample Input 1\n2\n\nSample Output 1\n14\n\nWhen a = 2, we have a + a^2 + a^3 = 2 + 2^2 + 2^3 = 2 + 4 + 8 = 14.\n\nPrint the answer as an input. Outputs such as 14.0 will be judged as incorrect.\n\nSample Input 2\n10\n\nSample Output 2\n1110",
+    "tests": [
+      {
+        "input": "2\n",
+        "expected": "14\n"
+      }
+    ],
+    "buggy_example": "N = 5 * 10**8\n\n\ndef f(x):\n    return x\n\n\nM = 10**5\narr = list(range(M))\nfor i in range(N):\n    t = (i + i * i - i) % M  # 四則演算\n    b = arr[t]  # 配列ランダムアクセス\n    b = f(b)  # 関数呼び出し\n\n# 答え\na = int(input())\nprint(a + a**2 + a**3)\n"
+  },
+  {
+    "id": "cn_p02623",
+    "title": "Задача из CodeNet (p02623)",
+    "difficulty": "средняя",
+    "source": "CodeNet",
+    "statement": "We have two desks: A and B. Desk A has a vertical stack of N books on it, and Desk B similarly has M books on it.\n\nIt takes us A_i minutes to read the i-th book from the top on Desk A (1 ≤ i ≤ N), and B_i minutes to read the i-th book from the top on Desk B (1 ≤ i ≤ M).\n\nConsider the following action:\n\nChoose a desk with a book remaining, read the topmost book on that desk, and remove it from the desk.\n\nHow many books can we read at most by repeating this action so that it takes us at most K minutes in total? We ignore the time it takes to do anything other than reading.\n\nConstraints\n\n1 ≤ N, M ≤ 200000\n\n1 ≤ K ≤ 10^9\n\n1 ≤ A_i, B_i ≤ 10^9\n\nAll values in input are integers.\n\nInput\nInput is given from Standard Input in the following format:\n\nN M K\nA_1 A_2 … A_N\nB_1 B_2 … B_M\n\nOutput\nPrint an integer representing the maximum number of books that can be read.\n\nSample Input 1\n3 4 240\n60 90 120\n80 150 80 150\n\nSample Output 1\n3\n\nIn this case, it takes us 60, 90, 120 minutes to read the 1-st, 2-nd, 3-rd books from the top on Desk A, and 80, 150, 80, 150 minutes to read the 1-st, 2-nd, 3-rd, 4-th books from the top on Desk B, respectively.\n\nWe can read three books in 230 minutes, as shown below, and this is the maximum number of books we can read within 240 minutes.\n\nRead the topmost book on Desk A in 60 minutes, and remove that book from the desk.\n\nRead the topmost book on Desk B in 80 minutes, and remove that book from the desk.\n\nRead the topmost book on Desk A in 90 minutes, and remove that book from the desk.\n\nSample Input 2\n3 4 730\n60 90 120\n80 150 80 150\n\nSample Output 2\n7\n\nSample Input 3\n5 4 1\n1000000000 1000000000 1000000000 1000000000 1000000000\n1000000000 1000000000 1000000000 1000000000\n\nSample Output 3\n0\n\nWatch out for integer overflows.",
+    "tests": [
+      {
+        "input": "3 4 240\n60 90 120\n80 150 80 150\n",
+        "expected": "3\n"
+      }
+    ],
+    "buggy_example": "import numpy as np\n\nfrom numba import njit\n\n\n@njit(\"i8[:](i8, i8[:], i8[:])\", cache=True)\ndef cumsum(K, A, cA):\n    for i, a in enumerate(A):\n        cA[i] += cA[i - 1] + A[i]\n        if cA[i] > K:\n            break\n\n    cA = cA[cA != 0]\n    cA = np.append(0, cA)\n    return cA\n\n\n@njit(\"i8(i8, i8[:], i8[:])\", cache=True)\ndef solve(K, cA, cB):\n    ans = np.searchsorted(cA, K - cB, side=\"right\") - 1\n    ans += np.arange(len(cB))\n    return ans.max()\n\n\nN, M, K = map(int, input().split())\nA = np.array(input().split(), dtype=np.int64)\nB = np.array(input().split(), dtype=np.int64)\n\ncA = np.zeros(N, dtype=np.int64)\ncB = np.zeros(M, dtype=np.int64)\n\n# np.cumsumだとoverflowする\ncA = cumsum(K, A, cA)\ncB = cumsum(K, B, cB)\n\nans = solve(K, cA, cB)\nprint(ans)\n"
+  },
+  {
+    "id": "cn_p02640",
+    "title": "Задача из CodeNet (p02640)",
+    "difficulty": "средняя",
+    "source": "CodeNet",
+    "statement": "There are some animals in a garden. Each of them is a crane with two legs or a turtle with four legs.\n\nTakahashi says: \"there are X animals in total in the garden, and they have Y legs in total.\" Determine whether there is a combination of numbers of cranes and turtles in which this statement is correct.\n\nConstraints\n\n1 ≤ X ≤ 100\n\n1 ≤ Y ≤ 100\n\nAll values in input are integers.\n\nInput\nInput is given from Standard Input in the following format:\n\nX Y\n\nOutput\nIf there is a combination of numbers of cranes and turtles in which the statement is correct, print Yes; otherwise, print No.\n\nSample Input 1\n3 8\n\nSample Output 1\nYes\n\nThe statement \"there are 3 animals in total in the garden, and they have 8 legs in total\" is correct if there are two cranes and one turtle. Thus, there is a combination of numbers of cranes and turtles in which the statement is correct.\n\nSample Input 2\n2 100\n\nSample Output 2\nNo\n\nThere is no combination of numbers of cranes and turtles in which this statement is correct.\n\nSample Input 3\n1 2\n\nSample Output 3\nYes\n\nWe also consider the case in which there are only cranes or only turtles.",
+    "tests": [
+      {
+        "input": "3 8\n",
+        "expected": "Yes\n"
+      }
+    ],
+    "buggy_example": "from numba import jit\n\n\n@jit\ndef solve(X, Y, Z):\n    while X >= 0:\n        if 2 * X + 4 * Z == Y:\n            return True\n        elif 2 * X + 4 * Z < Y:\n            X -= 1\n            Z += 1\n        else:\n            return False\n    return False\n\n\ndef main():\n    X, Y = map(int, input().split())\n    Z = 0\n\n    if solve(X, Y, Z):\n        print(\"Yes\")\n    else:\n        print(\"No\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+  },
+  {
+    "id": "cn_p02647",
+    "title": "Задача из CodeNet (p02647)",
+    "difficulty": "средняя",
+    "source": "CodeNet",
+    "statement": "We have N bulbs arranged on a number line, numbered 1 to N from left to right.\nBulb i is at coordinate i.\n\nEach bulb has a non-negative integer parameter called intensity.\nWhen there is a bulb of intensity d at coordinate x, the bulb illuminates the segment from coordinate x-d-0.5 to x+d+0.5.\nInitially, the intensity of Bulb i is A_i. We will now do the following operation K times in a row:\n\nFor each integer i between 1 and N (inclusive), let B_i be the number of bulbs illuminating coordinate i. Then, change the intensity of each bulb i to B_i.\n\nFind the intensity of each bulb after the K operations.\n\nConstraints\n\n1 ≤ N ≤ 2 × 10^5\n\n1 ≤ K ≤ 2 × 10^5\n\n0 ≤ A_i ≤ N\n\nInput\nInput is given from Standard Input in the following format:\n\nN K\nA_1 A_2 … A_N\n\nOutput\nPrint the intensity A{'}_i of each bulb i after the K operations to Standard Output in the following format:\n\nA{'}_1 A{'}_2 … A{'}_N\n\nSample Input 1\n5 1\n1 0 0 1 0\n\nSample Output 1\n1 2 2 1 2 \n\nInitially, only Bulb 1 illuminates coordinate 1, so the intensity of Bulb 1 becomes 1 after the operation.\nSimilarly, the bulbs initially illuminating coordinate 2 are Bulb 1 and 2, so the intensity of Bulb 2 becomes 2.\n\nSample Input 2\n5 2\n1 0 0 1 0\n\nSample Output 2\n3 3 4 4 3",
+    "tests": [
+      {
+        "input": "5 1\n1 0 0 1 0\n",
+        "expected": "1 2 2 1 2\n"
+      }
+    ],
+    "buggy_example": "import sys\n\nimport numba as nb\nimport numpy as np\n\ninput = sys.stdin.readline\n\n\n@nb.njit(\"i8[:](i8,i8,i8[:])\", cache=True)\ndef solve(N, K, A):\n    for _ in range(min(41, K)):\n        A_cumsum = np.zeros(shape=N, dtype=np.int64)\n        for i in range(N):\n            A_cumsum[max(0, i - A[i])] += 1\n            b = i + A[i] + 1\n            if N - 1 < b:\n                pass\n            else:\n                A_cumsum[b] -= 1\n        A = np.cumsum(A_cumsum)\n    return A\n\n\ndef main():\n    N, K = map(int, input().split())\n    A = np.array(input().split(), dtype=np.int64)\n\n    ans = solve(N, K, A)\n\n    print(\" \".join(map(str, ans)))\n\n\nif __name__ == \"__main__\":\n    main()\n"
+  },
+  {
+    "id": "cn_p02692",
+    "title": "Задача из CodeNet (p02692)",
+    "difficulty": "средняя",
+    "source": "CodeNet",
+    "statement": "There is a game that involves three variables, denoted A, B, and C.\n\nAs the game progresses, there will be N events where you are asked to make a choice.\nEach of these choices is represented by a string s_i. If s_i is AB, you must add 1 to A or B then subtract 1 from the other; if s_i is AC, you must add 1 to A or C then subtract 1 from the other; if s_i is BC, you must add 1 to B or C then subtract 1 from the other.\n\nAfter each choice, none of A, B, and C should be negative.\n\nDetermine whether it is possible to make N choices under this condition. If it is possible, also give one such way to make the choices.\n\nConstraints\n\n1 ≤ N ≤ 10^5\n\n0 ≤ A,B,C ≤ 10^9\n\nN, A, B, C are integers.\n\ns_i is AB, AC, or BC.\n\nInput\nInput is given from Standard Input in the following format:\n\nN A B C\ns_1\ns_2\n:\ns_N\n\nOutput\nIf it is possible to make N choices under the condition, print Yes; otherwise, print No.\n\nAlso, in the former case, show one such way to make the choices in the subsequent N lines. The (i+1)-th line should contain the name of the variable (A, B, or C) to which you add 1 in the i-th choice.\n\nSample Input 1\n2 1 3 0\nAB\nAC\n\nSample Output 1\nYes\nA\nC\n\nYou can successfully make two choices, as follows:\n\nIn the first choice, add 1 to A and subtract 1 from B. A becomes 2, and B becomes 2.\n\nIn the second choice, add 1 to C and subtract 1 from A. C becomes 1, and A becomes 1.\n\nSample Input 2\n3 1 0 0\nAB\nBC\nAB\n\nSample Output 2\nNo\n\nSample Input 3\n1 0 9 0\nAC\n\nSample Output 3\nNo\n\nSample Input 4\n8 6 9 1\nAC\nBC\nAB\nBC\nAC\nBC\nAB\nAB\n\nSample Output 4\nYes\nC\nB\nB\nC\nC\nB\nA\nA",
+    "tests": [
+      {
+        "input": "2 1 3 0\nAB\nAC\n",
+        "expected": "Yes\nA\nC\n"
+      }
+    ],
+    "buggy_example": "def main():\n    N, A, B, C = map(int, input().split())\n    S = [input() for _ in range(N)]\n    res = []\n    if A + B + C == 2:\n        for i in range(N):\n            s = S[i]\n            if s == \"AB\":\n                if A == 0 and B == 0:\n                    print(\"No\")\n                    return 1\n                if A > B:\n                    A -= 1\n                    B += 1\n                    res.append(\"B\")\n                elif A < B:\n                    A += 1\n                    B -= 1\n                    res.append(\"A\")\n                else:\n                    if i == N - 1:\n                        res.append(\"A\")\n                        break\n                    elif S[i + 1] == \"BC\":\n                        A -= 1\n                        B += 1\n                        res.append(\"B\")\n                    else:\n                        A += 1\n                        B -= 1\n                        res.append(\"A\")\n            if s == \"AC\":\n                if A == 0 and C == 0:\n                    print(\"No\")\n                    return 1\n                if A > C:\n                    A -= 1\n                    C += 1\n                    res.append(\"C\")\n                elif A < C:\n                    A += 1\n                    C -= 1\n                    res.append(\"A\")\n                else:\n                    if i == N - 1:\n                        res.append(\"A\")\n                        break\n                    elif S[i + 1] == \"BC\":\n                        A -= 1\n                        C += 1\n                        res.append(\"C\")\n                    else:\n                        A += 1\n                        C -= 1\n                        res.append(\"A\")\n            if s == \"BC\":\n                if B == 0 and C == 0:\n                    print(\"No\")\n                    return 1\n                if B > C:\n                    B -= 1\n                    C += 1\n                    res.append(\"C\")\n                elif B < C:\n                    B += 1\n                    C -= 1\n                    res.append(\"B\")\n                else:\n                    if i == N - 1:\n                        res.append(\"B\")\n                        break\n                    elif S[i + 1] == \"AC\":\n                        B -= 1\n                        C += 1\n                        res.append(\"C\")\n                    else:\n                        B += 1\n                        C -= 1\n                        res.append(\"B\")\n        print(\"Yes\")\n        print(\"\\\\n\".join(map(str, res)))\n        return 0\n    if A == 0 and B == 0:\n        if S[0] == \"AB\":\n            print(\"No\")\n            return 1\n    if A == 0 and C == 0:\n        if S[0] == \"AC\":\n            print(\"No\")\n            return 1\n    if C == 0 and B == 0:\n        if S[0] == \"BC\":\n            print(\"No\")\n            return 1\n\n    for s in S:\n        if s == \"AB\":\n            if A == 0 and B == 0:\n                print(\"No\")\n                return 1\n            if A >= B:\n                A -= 1\n                B += 1\n                res.append(\"B\")\n            else:\n                A += 1\n                B -= 1\n                res.append(\"A\")\n        elif s == \"AC\":\n            if A == 0 and C == 0:\n                print(\"No\")\n                return 1\n            if A >= C:\n                A -= 1\n                C += 1\n                res.append(\"C\")\n            else:\n                A += 1\n                C -= 1\n                res.append(\"A\")\n\n        elif s == \"BC\":\n            if B == 0 and C == 0:\n                print(\"No\")\n                return 1\n            if B >= C:\n                B -= 1\n                C += 1\n                res.append(\"C\")\n            else:\n                B += 1\n                C -= 1\n                res.append(\"B\")\n        else:\n            print(\"ERROR\")\n    print(\"Yes\")\n    print(\"\\\\n\".join(map(str, res)))\n    return 0\n\n\nmain()\n"
+  },
+  {
+    "id": "cn_p02707",
+    "title": "Задача из CodeNet (p02707)",
+    "difficulty": "средняя",
+    "source": "CodeNet",
+    "statement": "A company has N members, who are assigned ID numbers 1, ..., N.\n\nEvery member, except the member numbered 1, has exactly one immediate boss with a smaller ID number.\n\nWhen a person X is the immediate boss of a person Y, the person Y is said to be an immediate subordinate of the person X.\n\nYou are given the information that the immediate boss of the member numbered i is the member numbered A_i. For each member, find how many immediate subordinates it has.\n\nConstraints\n\n2 ≤ N ≤ 2 × 10^5\n\n1 ≤ A_i < i\n\nInput\nInput is given from Standard Input in the following format:\n\nN\nA_2 ... A_N\n\nOutput\nFor each of the members numbered 1, 2, ..., N, print the number of immediate subordinates it has, in its own line.\n\nSample Input 1\n5\n1 1 2 2\n\nSample Output 1\n2\n2\n0\n0\n0\n\nThe member numbered 1 has two immediate subordinates: the members numbered 2 and 3.\n\nThe member numbered 2 has two immediate subordinates: the members numbered 4 and 5.\n\nThe members numbered 3, 4, and 5 do not have immediate subordinates.\n\nSample Input 2\n10\n1 1 1 1 1 1 1 1 1\n\nSample Output 2\n9\n0\n0\n0\n0\n0\n0\n0\n0\n0\n\nSample Input 3\n7\n1 2 3 4 5 6\n\nSample Output 3\n1\n1\n1\n1\n1\n1\n0",
+    "tests": [
+      {
+        "input": "5\n1 1 2 2\n",
+        "expected": "2\n2\n0\n0\n0\n"
+      }
+    ],
+    "buggy_example": "N = int(input())\nA_i = list(map(int, input().split()))\nC = [0] * N\nfor i in A_i:\n    C[i - 1] += 1\nprint(*C)\n"
+  },
+  {
+    "id": "cn_p02726",
+    "title": "Задача из CodeNet (p02726)",
+    "difficulty": "средняя",
+    "source": "CodeNet",
+    "statement": "We have an undirected graph G with N vertices numbered 1 to N and N edges as follows:\n\nFor each i=1,2,...,N-1, there is an edge between Vertex i and Vertex i+1.\n\nThere is an edge between Vertex X and Vertex Y.\n\nFor each k=1,2,...,N-1, solve the problem below:\n\nFind the number of pairs of integers (i,j) (1 ≤ i < j ≤ N) such that the shortest distance between Vertex i and Vertex j in G is k.\n\nConstraints\n\n3 ≤ N ≤ 2 × 10^3\n\n1 ≤ X,Y ≤ N\n\nX+1 < Y\n\nAll values in input are integers.\n\nInput\n\nInput is given from Standard Input in the following format:\n\nN X Y\n\nOutput\n\nFor each k=1, 2, ..., N-1 in this order, print a line containing the answer to the problem.\n\nSample Input 1\n5 2 4\n\nSample Output 1\n5\n4\n1\n0\n\nThe graph in this input is as follows:\n\nThere are five pairs (i,j) (1 ≤ i < j ≤ N) such that the shortest distance between Vertex i and Vertex j is 1: (1,2)\\,,(2,3)\\,,(2,4)\\,,(3,4)\\,,(4,5).\n\nThere are four pairs (i,j) (1 ≤ i < j ≤ N) such that the shortest distance between Vertex i and Vertex j is 2: (1,3)\\,,(1,4)\\,,(2,5)\\,,(3,5).\n\nThere is one pair (i,j) (1 ≤ i < j ≤ N) such that the shortest distance between Vertex i and Vertex j is 3: (1,5).\n\nThere are no pairs (i,j) (1 ≤ i < j ≤ N) such that the shortest distance between Vertex i and Vertex j is 4.\n\nSample Input 2\n3 1 3\n\nSample Output 2\n3\n0\n\nThe graph in this input is as follows:\n\nSample Input 3\n7 3 7\n\nSample Output 3\n7\n8\n4\n2\n0\n0\n\nSample Input 4\n10 4 8\n\nSample Output 4\n10\n12\n10\n8\n4\n1\n0\n0\n0",
+    "tests": [
+      {
+        "input": "5 2 4\n",
+        "expected": "5\n4\n1\n0\n"
+      }
+    ],
+    "buggy_example": "import numpy as np\n\nN, X, Y = [int(_) for _ in input().split()]\nX -= 1\nY -= 1\ncnt = np.zeros(N, dtype=int)\nfor i in range(0, (X + Y) // 2):\n    # t-i<=abs(i-X)+1+Y-t\n    # 2*t<=abs(i-X)+1+Y+i\n    # t<= tmax = 0 - - (abs(i-X)+1+Y+i)//2\n    # tmin=i-X+1\n    # range(tmin,tmin+Y-tmax) + range(1,tmax-i+1) + range(tmin+1,tmin+N-Y)\n    tmin = abs(i - X) + 1\n    tmax = 0 - -(abs(i - X) + 1 + Y + i) // 2\n    cnt[1 : tmax - i] += 1\n    cnt[tmin : tmin + Y - tmax + 1] += 1\n    cnt[tmin + 1 : tmin + N - Y] += 1\nfor i in range((X + Y) // 2, N):\n    cnt[1 : N - i] += 1\nprint(*cnt[1:], sep=\"\\\\n\")\n"
+  },
+  {
+    "id": "cn_p02773",
+    "title": "Задача из CodeNet (p02773)",
+    "difficulty": "средняя",
+    "source": "CodeNet",
+    "statement": "We have N voting papers. The i-th vote (1 ≤ i ≤ N) has the string S_i written on it.\n\nPrint all strings that are written on the most number of votes, in lexicographical order.\n\nConstraints\n\n1 ≤ N ≤ 2 × 10^5\n\nS_i (1 ≤ i ≤ N) are strings consisting of lowercase English letters.\n\nThe length of S_i (1 ≤ i ≤ N) is between 1 and 10 (inclusive).\n\nInput\n\nInput is given from Standard Input in the following format:\n\nN\nS_1\n:\nS_N\n\nOutput\n\nPrint all strings in question in lexicographical order.\n\nSample Input 1\n7\nbeat\nvet\nbeet\nbed\nvet\nbet\nbeet\n\nSample Output 1\nbeet\nvet\n\nbeet and vet are written on two sheets each, while beat, bed, and bet are written on one vote each. Thus, we should print the strings beet and vet.\n\nSample Input 2\n8\nbuffalo\nbuffalo\nbuffalo\nbuffalo\nbuffalo\nbuffalo\nbuffalo\nbuffalo\n\nSample Output 2\nbuffalo\n\nSample Input 3\n7\nbass\nbass\nkick\nkick\nbass\nkick\nkick\n\nSample Output 3\nkick\n\nSample Input 4\n4\nushi\ntapu\nnichia\nkun\n\nSample Output 4\nkun\nnichia\ntapu\nushi",
+    "tests": [
+      {
+        "input": "7\nbeat\nvet\nbeet\nbed\nvet\nbet\nbeet\n",
+        "expected": "beet\nvet\n"
+      }
+    ],
+    "buggy_example": "from collections import Counter\n\nn = int(input())\nS = [input() for i in range(n)]\n\nL = Counter(S)\nm = 0\nfor v in L.values():\n    m = max(m, v)\nans = []\nfor k, v in L.items():\n    if v == m:\n        ans.append(k)\nans.sort()\nprint(*ans, sep=\"\\\\n\")\n"
+  }
+]

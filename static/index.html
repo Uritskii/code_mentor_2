@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Mentor — наставник по коду</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect x='1' y='1' width='24' height='24' rx='6' fill='%230b0d12' stroke='%2300aaff' stroke-width='1.6'/%3E%3Cpath d='M10 8.5 6.5 13 10 17.5' stroke='%23e0e0e0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M16 8.5 19.5 13 16 17.5' stroke='%2300aaff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Дизайн-система: тёмный интерфейс инструмента разработчика.
+     Токены трёх уровней: примитивы -> семантика -> компоненты. */
+  :root {
+    --bg: #0b0d12;
+    --panel: rgba(30, 30, 36, 0.96);
+    --panel-header: rgba(42, 42, 51, 0.67);
+    --border: rgba(74, 74, 90, 0.6);
+    --accent: #00aaff;
+    --accent-dim: rgba(0, 170, 255, 0.14);
+    --text: #e0e0e0;
+    --text-2: #9a9aab;
+    --ok: #34d399;
+    --warn: #fbbf24;
+    --bad: #f87171;
+    --ok-dim: rgba(52, 211, 153, 0.13);
+    --bad-dim: rgba(248, 113, 113, 0.12);
+    --code-bg: #12141a;
+    --radius: 10px;
+    --tr: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --font-ui: 'Inter', -apple-system, 'Segoe UI', 'Roboto', sans-serif;
+    --font-mono: 'Fira Code', 'JetBrains Mono', Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow: hidden;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  button { font-family: var(--font-ui); cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.45; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---------------- каркас ---------------- */
+  .app {
+    display: grid;
+    grid-template: "topbar topbar topbar" 56px
+                   "sidebar chat panel" 1fr / 280px 1fr 320px;
+    height: 100dvh;
+  }
+
+  /* ---------------- верхняя панель ---------------- */
+  .topbar {
+    grid-area: topbar;
+    display: flex; align-items: center; gap: 12px;
+    padding: 0 16px;
+    background: var(--panel-header);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    z-index: 30;
+  }
+  .topbar .logo { display: flex; align-items: center; gap: 10px; }
+  .topbar .logo svg { display: block; }
+  .topbar h1 { font-size: 15px; font-weight: 600; letter-spacing: 0.01em; }
+  .topbar .subtitle { font-size: 12px; color: var(--text-2); margin-top: -2px; }
+  .topbar .spacer { flex: 1; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12px; color: var(--text-2);
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 4px 12px; white-space: nowrap;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-2); flex: none; }
+  .dot.on { background: var(--ok); }
+  .dot.demo { background: var(--warn); }
+  .drawer-btn { display: none; }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: transparent; color: var(--text);
+    font-size: 13px; border-radius: var(--radius);
+    padding: 8px 14px; min-height: 36px;
+    transition: background var(--tr), color var(--tr), border-color var(--tr);
+  }
+  .btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #04121c; font-weight: 600; }
+  .btn.primary:hover:not(:disabled) { background: #33bbff; color: #04121c; }
+
+  /* ---------------- боковая панель (задачи + профиль) ---------------- */
+  .sidebar {
+    grid-area: sidebar;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    min-height: 0;
+  }
+  .panel-section { display: flex; flex-direction: column; min-height: 0; }
+  .panel-section.tasks { flex: 1.4; }
+  .panel-section.profile { flex: 1; border-top: 1px solid var(--border); }
+  .panel-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-2);
+    padding: 14px 16px 8px;
+  }
+  .scroll { overflow-y: auto; min-height: 0; flex: 1; padding: 0 10px 12px; }
+
+  .task-item {
+    display: block; width: 100%; text-align: left;
+    background: transparent; border: 1px solid transparent;
+    border-radius: var(--radius); padding: 10px 12px; margin-bottom: 4px;
+    color: var(--text); transition: background var(--tr), border-color var(--tr);
+  }
+  .task-item:hover { background: rgba(255,255,255,0.04); }
+  .task-item.active { background: var(--accent-dim); border-color: rgba(0,170,255,0.4); }
+  .task-item .t-title { font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .task-item .t-meta { font-size: 11.5px; color: var(--text-2); margin-top: 2px; font-family: var(--font-mono); }
+  .diff { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+  .diff.easy { background: var(--ok); }
+  .diff.mid { background: var(--warn); }
+
+  .mistake {
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 9px 12px; margin-bottom: 6px; font-size: 12.5px;
+  }
+  .mistake .m-head { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+  .mistake .m-cat {
+    font-family: var(--font-mono); font-size: 11px; color: var(--warn);
+    background: rgba(251,191,36,0.1); border-radius: 6px; padding: 1px 8px;
+  }
+  .mistake .m-count { margin-left: auto; font-family: var(--font-mono); font-size: 11px; color: var(--text-2); }
+  .mistake .m-note { color: var(--text-2); }
+  .empty { color: var(--text-2); font-size: 12.5px; padding: 6px 8px; }
+
+  /* ---------------- чат ---------------- */
+  .chat { grid-area: chat; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .messages { flex: 1; overflow-y: auto; padding: 22px 26px 12px; display: flex; flex-direction: column; gap: 14px; }
+
+  .msg { max-width: 78%; animation: pop var(--tr); }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }
+  .msg.assistant { align-self: flex-start; }
+  .msg.user { align-self: flex-end; }
+  .msg .bubble {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 11px 15px; font-size: 14px;
+    overflow-wrap: break-word;
+  }
+  .msg.user .bubble { background: var(--accent-dim); border-color: rgba(0,170,255,0.35); }
+  .msg.error .bubble { background: var(--bad-dim); border-color: rgba(248,113,113,0.4); }
+  .msg .who { font-size: 11px; color: var(--text-2); margin-bottom: 4px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .msg.user .who { text-align: right; }
+
+  .bubble pre {
+    font-family: var(--font-mono); font-size: 12.5px;
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px; margin: 8px 0 2px;
+    overflow-x: auto; line-height: 1.55;
+  }
+  .bubble code { font-family: var(--font-mono); font-size: 0.92em; }
+
+  .typing { display: inline-flex; gap: 5px; padding: 4px 2px; }
+  .stream-status { display: block; margin-top: 6px; font-size: 11px; color: var(--text-2); font-style: normal; min-height: 0; }
+  .stream-status:empty { display: none; }
+  .typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--text-2); animation: blink 1.1s infinite ease-in-out; }
+  .typing span:nth-child(2) { animation-delay: 0.18s; }
+  .typing span:nth-child(3) { animation-delay: 0.36s; }
+  @keyframes blink { 0%, 100% { opacity: 0.25; transform: translateY(0); } 45% { opacity: 1; transform: translateY(-3px); } }
+
+  /* карточка подтверждения действия (needs_confirmation из лекции 4) */
+  .confirm-card {
+    align-self: center; width: min(480px, 92%);
+    background: var(--panel); border: 1px solid rgba(0,170,255,0.45);
+    border-radius: 14px; overflow: hidden;
+    backdrop-filter: blur(8px); box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+    animation: pop var(--tr);
+  }
+  .confirm-card .cc-head {
+    background: var(--panel-header); padding: 12px 16px;
+    font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 9px;
+  }
+  .confirm-card .cc-head svg { flex: none; }
+  .confirm-card .cc-body { padding: 12px 16px; font-size: 13px; color: var(--text-2); }
+  .confirm-card .cc-args {
+    font-family: var(--font-mono); font-size: 12px;
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 12px; margin-top: 8px;
+    white-space: pre-wrap; overflow-wrap: break-word; color: var(--text);
+  }
+  .confirm-card .cc-foot { display: flex; gap: 10px; padding: 12px 16px 14px; }
+  .confirm-card .cc-foot .btn { flex: 1; min-height: 40px; }
+  .confirm-card .cc-expires { font-size: 11px; color: var(--text-2); padding: 0 16px 12px; font-family: var(--font-mono); }
+
+  /* ---------------- ввод ---------------- */
+  .composer { border-top: 1px solid var(--border); background: var(--panel-header); backdrop-filter: blur(8px); padding: 12px 16px; }
+  .composer .row { display: flex; gap: 10px; align-items: flex-end; }
+  .composer textarea {
+    flex: 1; resize: none; min-height: 44px; max-height: 220px;
+    background: var(--code-bg); color: var(--text);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 11px 13px; font-family: var(--font-ui); font-size: 14px; line-height: 1.5;
+    transition: border-color var(--tr);
+  }
+  .composer textarea:focus { outline: none; border-color: var(--accent); }
+  .composer textarea.code-mode { font-family: var(--font-mono); font-size: 13px; }
+  .composer .hint { font-size: 11.5px; color: var(--text-2); margin-top: 7px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .composer .hint b { color: var(--text); font-weight: 600; }
+  .code-toggle {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-family: var(--font-mono); font-size: 12px;
+  }
+  .code-toggle.on { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+
+  /* ---------------- правая панель (условие) ---------------- */
+  .taskpanel {
+    grid-area: panel;
+    background: var(--panel); border-left: 1px solid var(--border);
+    display: flex; flex-direction: column; min-height: 0;
+  }
+  .taskpanel .scroll { padding: 0 18px 16px; }
+  .taskpanel h2 { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+  .taskpanel .t-id { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-2); margin-bottom: 14px; }
+  .taskpanel .statement { font-size: 14px; color: var(--text); white-space: pre-wrap; }
+  .taskpanel .placeholder { color: var(--text-2); font-size: 13px; }
+
+  .tests-box { margin-top: 18px; border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+  .tests-box .tb-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 8px; }
+  .tests-box .tb-head .val { font-family: var(--font-mono); color: var(--text-2); }
+  .tests-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.08); overflow: hidden; }
+  .tests-bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; transition: width var(--tr), background var(--tr); }
+  .tests-bar i.done { background: var(--ok); }
+  .tests-box .tb-note { font-size: 11.5px; color: var(--text-2); margin-top: 8px; }
+
+  .taskpanel .report-btn { margin: 14px 18px 16px; }
+
+  /* ---------------- демо-баннер и шторки ---------------- */
+  .demo-banner {
+    position: fixed; top: 66px; left: 50%; transform: translateX(-50%);
+    z-index: 40; background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.5);
+    color: var(--warn); font-size: 12.5px; border-radius: 999px; padding: 6px 16px;
+    backdrop-filter: blur(8px);
+  }
+  .backdrop {
+    display: none; position: fixed; inset: 0; z-index: 45;
+    background: rgba(0,0,0,0.55);
+  }
+
+  /* ---------------- мобильная адаптация ---------------- */
+  @media (max-width: 900px) {
+    .app { grid-template: "topbar" 56px "chat" 1fr / minmax(0, 1fr); }
+    .chat { grid-area: chat; }
+    .topbar { min-width: 0; gap: 8px; padding: 0 10px; }
+    .topbar .subtitle { display: none; }
+    #provider-chip { display: none; }
+    .topbar .btn { padding: 8px 10px; font-size: 12px; }
+    .drawer-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 44px; min-height: 44px; border: 1px solid var(--border);
+      background: transparent; border-radius: var(--radius); color: var(--text);
+      font-size: 18px;
+    }
+    .sidebar, .taskpanel {
+      position: fixed; top: 0; bottom: 0; z-index: 50;
+      width: min(320px, 88vw);
+      transition: transform var(--tr);
+      display: flex;
+    }
+    .sidebar { left: 0; transform: translateX(-105%); border-right: 1px solid var(--border); }
+    .taskpanel { right: 0; transform: translateX(105%); border-left: 1px solid var(--border); }
+    .sidebar.open, .taskpanel.open { transform: none; }
+    .backdrop.show { display: block; }
+    .msg { max-width: 92%; }
+    .messages { padding: 16px 14px 10px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- верхняя панель -->
+  <header class="topbar">
+    <button class="drawer-btn" id="btn-tasks" aria-label="Список задач">☰</button>
+    <div class="logo">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="6" stroke="#00aaff" stroke-width="1.6"/>
+        <path d="M10 8.5 6.5 13 10 17.5" stroke="#e0e0e0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M16 8.5 19.5 13 16 17.5" stroke="#00aaff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <h1>Code Mentor</h1>
+        <div class="subtitle">наставник по коду</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <span class="chip" id="provider-chip" title="Провайдер модели"><span class="dot" id="status-dot"></span><span id="provider-name">подключение…</span></span>
+    <button class="btn" id="btn-new">Новый диалог</button>
+    <button class="drawer-btn" id="btn-taskinfo" aria-label="Условие задачи">ⓘ</button>
+  </header>
+
+  <!-- левая панель: задачи и профиль -->
+  <aside class="sidebar" id="sidebar">
+    <div class="panel-section tasks">
+      <div class="panel-title">Задачи</div>
+      <div class="scroll" id="task-list"></div>
+    </div>
+    <div class="panel-section profile">
+      <div class="panel-title">Профиль студента · типичные ошибки</div>
+      <div class="scroll" id="profile-box"><div class="empty">Пока ошибок не записано — наставник добавит их после разбора.</div></div>
+    </div>
+  </aside>
+
+  <!-- центр: диалог -->
+  <main class="chat">
+    <div class="messages" id="messages"></div>
+    <div class="composer">
+      <div class="row">
+        <button class="btn code-toggle" id="btn-code" title="Режим вставки кода">{ } код</button>
+        <textarea id="input" rows="1" placeholder="Напишите сообщение наставнику… (Enter — отправить, Shift+Enter — новая строка)"></textarea>
+        <button class="btn primary" id="btn-send">Отправить</button>
+      </div>
+      <div class="hint">
+        <span><b>{ } код</b> — вставить решение, наставник проверит его на скрытых тестах</span>
+        <span id="hint-task"></span>
+      </div>
+    </div>
+  </main>
+
+  <!-- правая панель: условие и прогресс -->
+  <aside class="taskpanel" id="taskpanel">
+    <div class="panel-title">Условие задачи</div>
+    <div class="scroll" id="task-statement"><div class="placeholder">Выберите задачу слева — здесь появится условие.</div></div>
+    <button class="btn report-btn" id="btn-report">Итоговый отчёт по работе</button>
+  </aside>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="demo-banner" id="demo-banner" hidden>демо-режим: сервер не найден, ответы наставника сымитированы</div>
+
+<script>
+"use strict";
+/* Интерфейс Code Mentor. Работает в двух режимах:
+   - онлайн: страницу отдал наш FastAPI-сервер, все запросы идут в его API;
+   - демо: страница открыта без сервера (например, как файл) — /health
+     недоступен, и включается сымитированный наставник, чтобы можно было
+     посмотреть интерфейс и все его состояния без запуска backend. */
+
+const $ = (id) => document.getElementById(id);
+const els = {
+  messages: $("messages"), input: $("input"), send: $("btn-send"),
+  codeToggle: $("btn-code"), taskList: $("task-list"), profileBox: $("profile-box"),
+  statement: $("task-statement"), providerName: $("provider-name"), statusDot: $("status-dot"),
+  newDialog: $("btn-new"), report: $("btn-report"), hintTask: $("hint-task"),
+  sidebar: $("sidebar"), taskpanel: $("taskpanel"), backdrop: $("backdrop"),
+  demoBanner: $("demo-banner"),
+};
+
+const state = {
+  online: false,
+  provider: "",
+  sessionId: localStorage.getItem("cm_session") || null,
+  tasks: [],
+  currentTask: null,      // id выбранной задачи
+  taskAnnounced: false,   // сообщали ли агенту id задачи в этой сессии
+  waiting: false,
+  codeMode: false,
+  demo: { codeSends: 0, tests: null },
+};
+
+/* ---------------------------------------------------------------- утилиты */
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+                  .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+/* Текст сообщения -> HTML: экранируем всё, затем блоки ```...```
+   превращаем в <pre>, а `код` — в <code>. */
+function renderMd(text) {
+  const fence = "```";
+  const parts = String(text).split(fence);
+  let html = "";
+  parts.forEach((part, i) => {
+    if (i % 2 === 1) {
+      const code = part.replace(/^(python)?\n/, "");
+      html += "<pre><code>" + esc(code.replace(/\n$/, "")) + "</code></pre>";
+    } else {
+      let t = esc(part);
+      t = t.replace(/`([^`\n]+)`/g, (_, c) => "<code>" + c + "</code>");
+      html += t.replace(/\n/g, "<br>");
+    }
+  });
+  return html;
+}
+
+const CATEGORY_NAMES = {
+  input_parsing: "ввод данных", boundary: "граничные случаи",
+  off_by_one: "ошибка на единицу", logic: "логика", output_format: "формат вывода",
+};
+
+/* ---------------------------------------------------------------- API */
+
+async function api(path, opts = {}, timeoutMs = 240000) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(path, {
+      headers: { "Content-Type": "application/json" },
+      signal: ctrl.signal,
+      ...opts,
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const detail = data.detail || ("HTTP " + res.status);
+      throw new Error(typeof detail === "string" ? detail : JSON.stringify(detail));
+    }
+    return data;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/* ---------------------------------------------------------------- сообщения */
+
+function appendMsg(role, text, isError = false) {
+  const div = document.createElement("div");
+  div.className = "msg " + (isError ? "assistant error" : role);
+  const who = role === "user" ? "вы" : "наставник";
+  div.innerHTML = '<div class="who">' + who + '</div><div class="bubble">' + renderMd(text) + "</div>";
+  els.messages.appendChild(div);
+  els.messages.scrollTop = els.messages.scrollHeight;
+  return div;
+}
+
+function appendTyping() {
+  const div = document.createElement("div");
+  div.className = "msg assistant";
+  div.id = "typing";
+  div.innerHTML = '<div class="who">наставник</div><div class="bubble"><span class="typing"><span></span><span></span><span></span></span><span class="stream-status" id="streamStatus"></span></div>';
+  els.messages.appendChild(div);
+  els.messages.scrollTop = els.messages.scrollHeight;
+}
+
+/* Живой прогресс от сервера (SSE): «шаг 2 из 6», «вызван run_tests»…
+   Пока модель думает, студент видит, что происходит. */
+const TOOL_NAMES_RU = {
+  get_task: "смотрю условие задачи",
+  run_tests: "запускаю код на скрытых тестах",
+  record_mistake: "готовлю запись в профиль",
+};
+function setStreamStatus(text) {
+  const el = $("streamStatus");
+  if (el) el.textContent = text || "";
+}
+function streamStatusFor(ev) {
+  if (ev.type === "step") return "наставник думает… шаг " + ev.n + " из " + ev.max;
+  if (ev.type === "tool") return TOOL_NAMES_RU[ev.name] || ("инструмент: " + ev.name);
+  if (ev.type === "pending") return "действие ждёт вашего подтверждения";
+  return "";
+}
+
+/* Отправка сообщения с чтением SSE-потока прогресса.
+   Сервер присылает события data: {...}\n\n; последнее — type:"result". */
+async function sendStreamed(text) {
+  const res = await fetch("/sessions/" + state.sessionId + "/messages/stream", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text }),
+  });
+  if (!res.ok || !res.body) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.detail || ("HTTP " + res.status));
+  }
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buf = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += decoder.decode(value, { stream: true });
+    const chunks = buf.split("\n\n");
+    buf = chunks.pop(); // последний кусок может быть неполным — ждём продолжения
+    for (const chunk of chunks) {
+      const line = chunk.split("\n").find((l) => l.startsWith("data: "));
+      if (!line) continue;
+      let ev;
+      try { ev = JSON.parse(line.slice(6)); } catch (e) { continue; }
+      if (ev.type === "result") return ev.reply;
+      setStreamStatus(streamStatusFor(ev));
+    }
+  }
+  throw new Error("поток прервался без финального ответа");
+}
+
+function removeTyping() {
+  const t = $("typing");
+  if (t) t.remove();
+}
+
+/* Карточка подтверждения действия (needs_confirmation) */
+function appendConfirmCard(action) {
+  const card = document.createElement("div");
+  card.className = "confirm-card";
+  const expires = (action.expires_at || "").replace("T", " ");
+  card.innerHTML =
+    '<div class="cc-head">' +
+      '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+      '<path d="M8 1.5 15 14H1L8 1.5Z" stroke="#fbbf24" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '<path d="M8 6v3.4" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<circle cx="8" cy="11.6" r="0.9" fill="#fbbf24"/></svg>' +
+      "Требуется подтверждение</div>" +
+    '<div class="cc-body">Наставник хочет выполнить действие <b>' + esc(action.tool) + "</b>. " +
+      "Выполнятся ровно эти параметры:" +
+      '<div class="cc-args">' + esc(JSON.stringify(action.args, null, 2)) + "</div></div>" +
+    '<div class="cc-foot">' +
+      '<button class="btn primary" data-decision="approve">Подтвердить</button>' +
+      '<button class="btn" data-decision="reject">Отклонить</button></div>' +
+    '<div class="cc-expires">действует до: ' + esc(expires) + "</div>";
+  els.messages.appendChild(card);
+  els.messages.scrollTop = els.messages.scrollHeight;
+
+  card.querySelectorAll("button").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      card.querySelectorAll("button").forEach((b) => (b.disabled = true));
+      const decision = btn.dataset.decision;
+      if (!state.online) { demoConfirm(decision, card); return; }
+      appendTyping();
+      try {
+        const reply = await api("/sessions/" + state.sessionId + "/confirm", {
+          method: "POST", body: { action_id: action.action_id, decision },
+        });
+        card.remove();
+        handleReply(reply);
+      } catch (e) {
+        removeTyping();
+        card.remove();
+        appendMsg("assistant", "Не удалось подтвердить действие: " + e.message, true);
+      }
+    });
+  });
+}
+
+/* ---------------------------------------------------------------- ответы сервера */
+
+function handleReply(reply) {
+  removeTyping();
+  state.waiting = false;
+  updateSendButton();
+  if (reply.tests) setTests(reply.tests);
+  refreshProfile();
+
+  if (reply.status === "answer") {
+    appendMsg("assistant", reply.text || "");
+  } else if (reply.status === "needs_confirmation") {
+    appendConfirmCard(reply.action);
+  } else {
+    appendMsg("assistant", reply.message || "Произошла ошибка.", true);
+  }
+}
+
+function updateSendButton() {
+  els.send.disabled = state.waiting;
+  els.input.disabled = state.waiting;
+}
+
+/* ---------------------------------------------------------------- прогресс и профиль */
+
+function setTests(t) {
+  const box = document.createElement("div");
+  box.className = "tests-box";
+  const pct = t.total ? Math.round((t.passed / t.total) * 100) : 0;
+  box.innerHTML =
+    '<div class="tb-head"><span>Скрытые тесты</span><span class="val">' + t.passed + " / " + t.total + "</span></div>" +
+    '<div class="tests-bar"><i class="' + (t.all_passed ? "done" : "") + '" style="width:' + pct + '%"></i></div>' +
+    '<div class="tb-note">' + (t.all_passed ? "Все тесты пройдены — задача решена." : "Эталонные ответы не раскрываются — наставник подскажет направление.") + "</div>";
+  const old = document.querySelector(".tests-box");
+  if (old) old.replaceWith(box); else els.statement.appendChild(box);
+}
+
+async function refreshProfile() {
+  if (!state.online) { renderProfile(demoProfile); return; }
+  try {
+    const p = await api("/profile");
+    renderProfile(p);
+  } catch (e) { /* профиль не критичен — молча оставляем как есть */ }
+}
+
+function renderProfile(p) {
+  const mistakes = (p && p.mistakes) || [];
+  if (!mistakes.length) {
+    els.profileBox.innerHTML = '<div class="empty">Пока ошибок не записано — наставник добавит их после разбора.</div>';
+    return;
+  }
+  els.profileBox.innerHTML = mistakes.map((m) =>
+    '<div class="mistake"><div class="m-head">' +
+    '<span class="m-cat">' + esc(CATEGORY_NAMES[m.category] || m.category) + "</span>" +
+    '<span class="m-count">×' + m.count + "</span></div>" +
+    '<div class="m-note">' + esc(m.note) + '</div>' +
+    '<div class="t-meta" style="font-size:11px;color:var(--text-2);margin-top:3px">' + esc(m.task_id) + "</div></div>"
+  ).join("");
+}
+
+/* ---------------------------------------------------------------- задачи */
+
+function renderTasks() {
+  els.taskList.innerHTML = "";
+  state.tasks.forEach((t) => {
+    const b = document.createElement("button");
+    b.className = "task-item" + (t.id === state.currentTask ? " active" : "");
+    const diffClass = t.difficulty === "средняя" ? "mid" : "easy";
+    b.innerHTML = '<div class="t-title"><span class="diff ' + diffClass + '"></span>' + esc(t.title) + "</div>" +
+                  '<div class="t-meta">' + esc(t.id) + (t.source ? " · " + esc(t.source) : "") + "</div>";
+    b.addEventListener("click", () => selectTask(t.id));
+    els.taskList.appendChild(b);
+  });
+}
+
+function selectTask(id) {
+  state.currentTask = id;
+  state.taskAnnounced = false;
+  const t = state.tasks.find((x) => x.id === id);
+  renderTasks();
+  els.statement.innerHTML =
+    "<h2>" + esc(t.title) + '</h2><div class="t-id">' + esc(t.id) +
+    (t.difficulty ? " · " + esc(t.difficulty) : "") + (t.source ? " · " + esc(t.source) : "") + "</div>" +
+    '<div class="statement">' + esc(t.statement) + "</div>";
+  els.hintTask.textContent = "выбрана задача: " + t.title;
+  closeDrawers();
+  els.input.focus();
+}
+
+/* ---------------------------------------------------------------- отправка */
+
+async function sendText(rawText) {
+  const text = rawText.trim();
+  if (!text || state.waiting) return;
+
+  let payload = text;
+  if (state.codeMode) payload = "```python\n" + text + "\n```";
+  // Если задача выбрана и агенту о ней ещё не сказали — добавляем маркер,
+  // чтобы наставник знал, к какой задаче относится код
+  if (state.currentTask && !state.taskAnnounced) {
+    payload = "[задача: " + state.currentTask + "]\n" + payload;
+    state.taskAnnounced = true;
+  }
+
+  appendMsg("user", text);
+  els.input.value = "";
+  autoResize();
+  state.waiting = true;
+  updateSendButton();
+  appendTyping();
+
+  if (!state.online) { demoReply(payload); return; }
+
+  try {
+    const reply = await sendStreamed(payload);
+    handleReply(reply);
+  } catch (e) {
+    removeTyping();
+    state.waiting = false;
+    updateSendButton();
+    const msg = e.name === "AbortError"
+      ? "Модель отвечает слишком долго (таймаут). Попробуйте ещё раз или проверьте, что Ollama запущен."
+      : "Сервер не ответил: " + e.message;
+    appendMsg("assistant", msg, true);
+  }
+}
+
+/* ---------------------------------------------------------------- демо-режим */
+
+const DEMO_TASKS = [
+  { id: "sum_two", title: "Сумма двух чисел", difficulty: "лёгкая", source: "Курс",
+    statement: "Даны два целых числа в одной строке через пробел. Выведите их сумму." },
+  { id: "count_even", title: "Количество чётных", difficulty: "лёгкая", source: "Курс",
+    statement: "В первой строке дано число N, во второй — N целых чисел через пробел. Выведите, сколько из них чётных." },
+  { id: "max_of_three", title: "Максимум из трёх", difficulty: "лёгкая", source: "Курс",
+    statement: "Даны три целых числа в одной строке через пробел. Выведите наибольшее из них." },
+];
+let demoProfile = { mistakes: [] };
+
+function demoReply(payload) {
+  setTimeout(() => {
+    removeTyping();
+    state.waiting = false;
+    updateSendButton();
+    const hasCode = payload.indexOf("```") !== -1;
+
+    if (payload.toLowerCase().indexOf("отчёт") !== -1 || payload.toLowerCase().indexOf("отчет") !== -1) {
+      const n = demoProfile.mistakes.length;
+      appendMsg("assistant", n
+        ? "Итоговый отчёт. Записано типичных ошибок: " + n + ". Чаще всего — " +
+          (CATEGORY_NAMES[demoProfile.mistakes[0].category] || demoProfile.mistakes[0].category) +
+          ". Рекомендую повторить эту тему и перерешать задачу, где она встретилась."
+        : "Пока в профиле пусто: решите задачу, разберём ошибку — и я составлю отчёт.");
+      return;
+    }
+
+    if (!hasCode) {
+      appendMsg("assistant", "Привет! Выбери задачу слева и пришли своё решение кодом (кнопка { } внизу). " +
+        "Я проверю его на скрытых тестах и подскажу направление, не раскрывая готовый ответ.");
+      return;
+    }
+
+    state.demo.codeSends += 1;
+    if (state.demo.codeSends === 1) {
+      setTests({ passed: 1, total: 3, all_passed: false });
+      appendMsg("assistant", "Проверил на скрытых тестах: проходит 1 из 3. " +
+        "Подсказка первого уровня: посмотри внимательно на условие — твоя программа отбирает не ту группу значений. " +
+        "Подумай, что именно нужно считать, и попробуй ещё раз.");
+    } else if (state.demo.codeSends === 2) {
+      appendMsg("assistant", "Всё ещё 1 из 3. Ошибка повторяется — предлагаю записать её в твой профиль, чтобы я учитывал её дальше.");
+      appendConfirmCard({
+        action_id: "a_demo1", tool: "record_mistake",
+        args: { task_id: state.currentTask || "count_even", category: "logic",
+                note: "Отбирает не ту группу значений из-за неверного условия" },
+        expires_at: "через 30 минут",
+      });
+    } else {
+      setTests({ passed: 3, total: 3, all_passed: true });
+      appendMsg("assistant", "Отлично, все тесты пройдены! Задача решена. " +
+        "Можешь выбрать следующую слева или нажать «Итоговый отчёт».");
+    }
+  }, 700);
+}
+
+function demoConfirm(decision, card) {
+  setTimeout(() => {
+    card.remove();
+    if (decision === "approve") {
+      demoProfile.mistakes.push({ task_id: state.currentTask || "count_even",
+        category: "logic", note: "Отбирает не ту группу значений из-за неверного условия", count: 1 });
+      renderProfile(demoProfile);
+      appendMsg("assistant", "Записал ошибку в профиль. Попробуй исправить условие ещё раз — ты близко.");
+    } else {
+      appendMsg("assistant", "Хорошо, ничего не записываю. Продолжим — попробуй ещё раз.");
+    }
+  }, 400);
+}
+
+/* ---------------------------------------------------------------- шторки (мобильные) */
+
+function closeDrawers() {
+  els.sidebar.classList.remove("open");
+  els.taskpanel.classList.remove("open");
+  els.backdrop.classList.remove("show");
+}
+$("btn-tasks").addEventListener("click", () => {
+  const open = els.sidebar.classList.toggle("open");
+  els.taskpanel.classList.remove("open");
+  els.backdrop.classList.toggle("show", open);
+});
+$("btn-taskinfo").addEventListener("click", () => {
+  const open = els.taskpanel.classList.toggle("open");
+  els.sidebar.classList.remove("open");
+  els.backdrop.classList.toggle("show", open);
+});
+els.backdrop.addEventListener("click", closeDrawers);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawers(); });
+
+/* ---------------------------------------------------------------- ввод */
+
+function autoResize() {
+  els.input.style.height = "auto";
+  els.input.style.height = Math.min(els.input.scrollHeight, 220) + "px";
+}
+els.input.addEventListener("input", autoResize);
+els.input.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendText(els.input.value); }
+});
+els.send.addEventListener("click", () => sendText(els.input.value));
+els.codeToggle.addEventListener("click", () => {
+  state.codeMode = !state.codeMode;
+  els.codeToggle.classList.toggle("on", state.codeMode);
+  els.input.classList.toggle("code-mode", state.codeMode);
+  els.input.placeholder = state.codeMode
+    ? "Вставьте код решения — он уйдёт наставнику как блок кода…"
+    : "Напишите сообщение наставнику… (Enter — отправить, Shift+Enter — новая строка)";
+  els.input.focus();
+});
+
+els.newDialog.addEventListener("click", async () => {
+  closeDrawers();
+  if (!state.online) {
+    els.messages.innerHTML = "";
+    state.demo.codeSends = 0;
+    appendMsg("assistant", "Новый диалог. Выбери задачу слева и пришли решение.");
+    return;
+  }
+  try {
+    const s = await api("/sessions", { method: "POST", body: {} });
+    state.sessionId = s.session_id;
+    localStorage.setItem("cm_session", s.session_id);
+    state.taskAnnounced = false;
+    els.messages.innerHTML = "";
+    appendMsg("assistant", "Новый диалог начат. Выбери задачу слева и пришли своё решение — проверю на скрытых тестах.");
+  } catch (e) {
+    appendMsg("assistant", "Не удалось создать сессию: " + e.message, true);
+  }
+});
+
+els.report.addEventListener("click", () => {
+  closeDrawers();
+  sendText("Составь итоговый отчёт по моей работе: какие ошибки я допускал и что мне повторить.");
+});
+
+/* ---------------------------------------------------------------- инициализация */
+
+async function init() {
+  // Проверяем, жив ли сервер (короткий таймаут — это служебный запрос)
+  try {
+    const h = await api("/health", {}, 2500);
+    state.online = true;
+    state.provider = h.provider || "";
+    els.statusDot.className = "dot on";
+    els.providerName.textContent = "сервер · " + state.provider;
+  } catch (e) {
+    state.online = false;
+    els.statusDot.className = "dot demo";
+    els.providerName.textContent = "демо-режим";
+    els.demoBanner.hidden = false;
+  }
+
+  if (state.online) {
+    try {
+      state.tasks = await api("/tasks");
+    } catch (e) { state.tasks = []; }
+    renderTasks();
+
+    // Восстанавливаем диалог после перезагрузки страницы / перезапуска сервера
+    let restored = false;
+    if (state.sessionId) {
+      try {
+        const s = await api("/sessions/" + state.sessionId);
+        s.history.forEach((m) => appendMsg(m.role, m.content));
+        if (s.pending) appendConfirmCard(s.pending);
+        restored = true;
+      } catch (e) {
+        localStorage.removeItem("cm_session");
+        state.sessionId = null;
+      }
+    }
+    if (!restored) {
+      try {
+        const s = await api("/sessions", { method: "POST", body: {} });
+        state.sessionId = s.session_id;
+        localStorage.setItem("cm_session", s.session_id);
+      } catch (e) {
+        appendMsg("assistant", "Не удалось создать сессию: " + e.message, true);
+      }
+    }
+    if (!els.messages.children.length) {
+      appendMsg("assistant", "Привет! Я — наставник по коду. Выбери задачу слева, пришли своё решение (кнопка { } внизу) — " +
+        "я проверю его на скрытых тестах и подскажу направление, не раскрывая готовый ответ.");
+    }
+    refreshProfile();
+  } else {
+    state.tasks = DEMO_TASKS;
+    renderTasks();
+    renderProfile(demoProfile);
+    appendMsg("assistant", "Привет! Я — наставник по коду (демо-режим без сервера). " +
+      "Выбери задачу слева и пришли решение — покажу, как устроен интерфейс. " +
+      "Чтобы наставник отвечал по-настоящему, запустите сервер: python server.py");
+  }
+}
+
+init();
+</script>
+</body>
+</html>
